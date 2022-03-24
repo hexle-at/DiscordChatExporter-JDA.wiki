@@ -13,30 +13,35 @@ It would be nice, if you leave the last two div elements in the code too.🙂
 ## How to use
 ```java
 ChatExporter chatExporter = new ChatExporter();
-File file = chatExporter.exportChat((TextChannel) channel, message, 100, "FileName");
+File file = chatExporter.exportChat((TextChannel) channel, message, 100, "FileName.html");
 ```
 **channel**= the channel that should be exported<br>
 **message**= the command/trigger message<br>
 **100** = amount of messages that should be exported (start = newest message)<br>
-**FileName** = the name of the export file -> Leave empty to use the inbuilt fileNameSystem<br>
+**FileName** = the name of the export file -> Leave empty to use the inbuilt fileNameSystem !!! Don't forget ``.html`` at the end!!<br> 
 
 You don't want to hang up the complete bot? Just use this version:<br>
 ```java
 
 private File lastFile;
 
-public static void yourMethod() {
-  Thread thread = new Thread(() -> {
-     ChatExporter chatExporter = new ChatExporter();
-     lastFile = chatExporter.exportChat(tx, msg, 2000, channelname);
-  });
-  thread.start();
-  try {
-     thread.join();
-  } catch (InterruptedException ex) {
-     ex.printStackTrace();
-  }
-  //DO SOMETHING WITH THE lastFile
+[...]
+
+public void your Method(TextChannel channel, Message message, int amount, String channelname) {
+   new Thread(() -> {
+       Thread thread = new Thread(() -> {
+           ChatExporter chatExporter = new ChatExporter();
+           lastFile = chatExporter.exportChat((TextChannel) channel, message, amount, channelname);
+       });
+       thread.start();
+       try {
+           thread.join();
+       } catch (InterruptedException ex) {
+           ex.printStackTrace();
+       }
+       channel.sendFile(lastFile).queue();
+       //Do something else with the file
+   }).start();
 }
 ```
 
