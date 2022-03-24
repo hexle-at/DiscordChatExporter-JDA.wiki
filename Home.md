@@ -11,12 +11,38 @@ It would be nice, if you leave the last two div elements in the code too.🙂
 <br>
 
 ## How to use
-`ChatExporter chatExporter = new ChatExporter();`<br>
-`File file = chatExporter.exportChat((TextChannel) channel, message, 100, "FileName");` <br>
+```java
+ChatExporter chatExporter = new ChatExporter();
+File file = chatExporter.exportChat((TextChannel) channel, message, 100, "FileName");
+```
 **channel**= the channel that should be exported<br>
 **message**= the command/trigger message<br>
 **100** = amount of messages that should be exported (start = newest message)<br>
 **FileName** = the name of the export file -> Leave empty to use the inbuilt fileNameSystem<br>
+
+You don't want to hang up the complete bot? Just use this version:<br>
+```java
+
+private File lastFile;
+
+public static void yourMethod() {
+  Thread thread = new Thread(() -> {
+     ChatExporter chatExporter = new ChatExporter();
+     lastFile = chatExporter.exportChat(tx, msg, 2000, channelname);
+  });
+  thread.start();
+  try {
+     thread.join();
+  } catch (InterruptedException ex) {
+     ex.printStackTrace();
+  }
+  //DO SOMETHING WITH THE lastFile
+}
+```
+
+If you want to delete the file at the end:<br>
+``lastFile.delete();``
+
 
 ## What is the "Lastest CSS Version"?
 When there is a new update concerning the CSS (style), all ChatExports that were exported so far, have the chance to use
