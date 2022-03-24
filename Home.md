@@ -25,9 +25,7 @@ You don't want to hang up the complete bot? Just use this version:<br>
 
 private File lastFile;
 
-[...]
-
-public void your Method(TextChannel channel, Message message, int amount, String channelname) {
+public void your_Method(TextChannel channel, Message message, int amount, String channelname) {
    new Thread(() -> {
        Thread thread = new Thread(() -> {
            ChatExporter chatExporter = new ChatExporter();
