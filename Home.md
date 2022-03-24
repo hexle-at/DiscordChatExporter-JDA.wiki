@@ -12,7 +12,7 @@ It would be nice, if you leave the last two div elements in the code too.🙂
 
 ## How to use
 `ChatExporter chatExporter = new ChatExporter();`<br>
-`File file = chatExporter.exportChat((TextChannel) channel, message, 100, "FileName", true);`
+`File file = chatExporter.exportChat((TextChannel) channel, message, 100, "FileName", true);` <br>
 **channel**= the channel that should be exported<br>
 **message**= the command/trigger message<br>
 **100** = amount of messages that should be exported (start = newest message)<br>
