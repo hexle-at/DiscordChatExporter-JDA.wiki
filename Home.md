@@ -14,6 +14,11 @@ It would be nice, if you leave the last two div elements in the code too.🙂
 ```java
 ChatExporter chatExporter = new ChatExporter();
 File file = chatExporter.exportChat((TextChannel) channel, message, 100, "FileName.html");
+
+//Or when just having a OffsetDateTime - for example when you want to connect the exporter to a slash command event
+
+File file = chatExporter.exportChat((TextChannel) channel, event.getTimeCreated(), 100, "FileName.html");
+
 ```
 **channel**= the channel that should be exported<br>
 **message**= the command/trigger message<br>
